@@ -1,0 +1,25 @@
+{
+  "id": "tle-review",
+  "name": "TLE Review",
+  "description": "Answers the open questions of tw-live-events from Discord, without an LLM",
+  "activation": {
+    "onStartup": true
+  },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["ownerIds", "command"],
+    "properties": {
+      "ownerIds": {
+        "type": "array",
+        "minItems": 1,
+        "items": { "type": "string", "pattern": "^[0-9]{17,20}$" }
+      },
+      "command": {
+        "type": "array",
+        "minItems": 1,
+        "items": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

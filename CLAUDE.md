@@ -14,6 +14,12 @@ skills/<skill-name>/
 └── scripts/              # 選用：可執行腳本（Level 3，executed not loaded）
     └── *.sh
 
+plugins/<plugin-name>/
+├── openclaw.plugin.json  # 必要：id 和設定的 schema
+├── package.json          # 必要：openclaw.extensions 指向程式
+├── index.js              # register(api)
+└── index.test.js         # node --test
+
 notes/
 ├── best-practices/       # OpenClaw 最佳實踐筆記
 └── operations/           # 操作紀錄
@@ -83,6 +89,15 @@ SKILL.md 超過 500 行時，將詳細內容拆到獨立檔案，用 `[SCHEMA.md
 # expense skill 為參考實作
 skills/expense/scripts/expense.sh add --type expense --amount 30 --category "日用品" ...
 ```
+
+## Plugin 開發規範
+
+指令不能經過 LLM 時（例如審核、刪除），用 plugin 的 `api.registerCommand`，不要用 skill。
+
+- 用 `ctx.senderId` 和 `ctx.channel` 檢查使用者。這兩個值由 OpenClaw 提供；不要相信訊息文字裡的 id
+- 用 `execFile` 和參數陣列啟動程式，不經過 shell，只傳需要的環境變數
+- 這個 repo 是公開的：Discord id、主機路徑和密碼只放在 `openclaw.json` 或 env 檔
+- 測試：`cd plugins/<plugin-name> && node --test`
 
 ## 開發流程
 

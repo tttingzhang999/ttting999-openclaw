@@ -26,6 +26,8 @@ ting-openclaw/
 │   │   └── scripts/expense.sh      # CLI wrapper（auto-init DB）
 │   ├── timetrack/                  # 三層工時追蹤
 │   └── worklog/                    # 工作日誌 / 待辦追蹤
+├── plugins/                        # OpenClaw plugins（不經過 LLM 的指令）
+│   └── tle-review/                 # 在 Discord 審核 tw-live-events 的待審項目
 └── notes/                          # 筆記區
     ├── best-practices/             # OpenClaw 最佳實踐
     ├── daily/                      # 每日紀錄
@@ -73,6 +75,12 @@ openclaw agent --message "我剛買了立可帶, 30塊"
 | `timetrack` | ✅ 完成 | `timetrack` | 尚未部署 | 三層工時追蹤（實際/內部/客戶），支援批次更新與報表 |
 | `worklog` | 🔄 開發中 | `worklog` | 尚未部署 | 工作項目 / 待辦追蹤，自然語言輸入 |
 | `calendar` | 🔄 開發中 | — | — | 家庭行事曆、提醒、排程 |
+
+## Plugins
+
+| Plugin | 狀態 | 指令 | 說明 |
+|--------|------|------|------|
+| `tle-review` | 尚未部署 | `/tle-review` | 回答 tw-live-events 的待審項目；只限擁有者，不經過 LLM。見 [README](plugins/tle-review/README.md) |
 
 ## Agent 架構
 
